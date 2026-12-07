@@ -1,0 +1,17 @@
+{
+  "templates": [
+    "meet-and-greet",
+    "event-list",
+    "quote",
+    "pure-text",
+    "carousel",
+    "language-test",
+    "volt-europa-board",
+    "reel-cover"
+  ],
+  "snippets": [
+    "snippets/event",
+    "snippets/person",
+    "snippets/quote"
+  ]
+}

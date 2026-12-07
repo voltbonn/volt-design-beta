@@ -1,0 +1,1 @@
+import{t as e}from"./academy-bNjVPRj7.js";var t=e(),n={title:`Print material`};function r(e){let n={h1:`h1`,...e.components};return(0,t.jsx)(n.h1,{id:`print-material`,children:`Print material`})}function i(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(r,{...e})}):r(e)}export{i as default,n as frontmatter};

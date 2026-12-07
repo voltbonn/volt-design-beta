@@ -1,0 +1,1 @@
+import{t as e}from"./academy-bNjVPRj7.js";var t=e(),n={title:`Social media`};function r(e){let n={h1:`h1`,...e.components};return(0,t.jsx)(n.h1,{id:`social-media`,children:`Social media`})}function i(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(r,{...e})}):r(e)}export{i as default,n as frontmatter};

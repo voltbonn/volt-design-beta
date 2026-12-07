@@ -1,0 +1,422 @@
+.view {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--c-viewport);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.view.panning,
+.view.dragging-logo {
+  cursor: grabbing !important;
+}
+/* dragging the logo of a page: the places it may go, the nearest one highlighted */
+.ldrag {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.ldrag .lspot {
+  position: absolute;
+  border: 2px dashed rgb(var(--c-highlight-rgb) / 70%);
+  border-radius: 4px;
+  background: rgb(var(--c-highlight-rgb) / 10%);
+}
+.ldrag .lspot.near {
+  border-style: solid;
+  border-color: var(--highlight);
+  background: rgb(var(--c-highlight-rgb) / 25%);
+}
+.ldrag .lghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 10px rgb(var(--c-purple-dark-rgb) / 40%));
+}
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  line-height: 0;
+  will-change: transform;
+}
+#cv,
+#ov {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+#ov {
+  pointer-events: none;
+}
+.hov {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  outline: 2px solid var(--c-highlight);
+  box-shadow: 0 0 0 3px rgb(var(--c-white-rgb) / 67%);
+  border-radius: 2px;
+  z-index: 3;
+}
+.hov span {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  margin-bottom: 4px;
+  background: var(--c-highlight);
+  color: var(--c-white);
+  font: 700 12px Ubuntu;
+  padding: 2px 7px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.hov span:empty {
+  display: none;
+}
+.zbar {
+  gap: 5px;
+  white-space: nowrap;
+}
+.zbar .ms {
+  font-size: 22px;
+}
+/* zoom field with its menu (like a combo box) */
+.zcombo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--pill-in);
+  border-radius: calc(var(--pill-in) / 2);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--c-purple-light-rgb) / 40%);
+  margin-left: 0;
+  flex: none;
+}
+.zcombo:focus-within {
+  box-shadow: inset 0 0 0 2px var(--p);
+}
+#zpct {
+  width: 38px;
+  border: 0;
+  background: none;
+  font: 14px var(--ui-font);
+  color: var(--p);
+  padding: 6px 0 6px 12px;
+  box-sizing: content-box;
+  outline: 0;
+}
+#zmenuBtn {
+  border: 0;
+  background: none;
+  color: var(--p);
+  width: 28px;
+  height: var(--pill-in);
+  border-radius: 0 20px 20px 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.zmenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 160px;
+  background: var(--c-white);
+  border-radius: var(--r-pop);
+  box-shadow:
+    0 10px 32px rgb(var(--c-purple-dark-rgb) / 30%),
+    0 0 0 1px rgb(var(--c-purple-dark-rgb) / 8%);
+  padding: var(--pad-pop);
+  display: flex;
+  flex-direction: column;
+}
+.zmenu button {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: var(--r-opt);
+  cursor: pointer;
+  color: var(--p);
+  font-size: 15px;
+}
+.zmenu button:hover,
+.zmenu button:focus-visible {
+  background: var(--tint);
+  outline: 0;
+}
+.zmenu button.on {
+  background: rgb(var(--c-purple-dark-rgb) / 8%);
+  font-weight: 700;
+}
+.zmenu hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--c-purple-dark-rgb) / 10%);
+  margin: 5px 4px;
+}
+
+/* Grid & Helplines, next to the zoom */
+.zbar > .ztog {
+  display: inline-flex;
+  width: auto;
+  height: var(--pill-in);
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: calc(var(--pill-in) / 2);
+  background: none;
+  color: var(--p);
+  font: 15px var(--ui-font);
+  padding: 0 14px 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zbar > .ztog .ms {
+  font-size: 20px;
+}
+.zbar > .ztog:hover {
+  background: var(--tint);
+}
+.zbar > .ztog[aria-pressed='true'] {
+  background: var(--pd);
+  color: var(--c-white);
+}
+
+/* phones: pinch to zoom; the percent can't be typed, a tap opens the menu */
+@media (max-width: 860px), (pointer: coarse) and (max-width: 1100px) {
+  #zpct {
+    cursor: pointer;
+    caret-color: transparent;
+  }
+}
+
+/* moving blocks in the preview: the blocks of the group float above the canvas and glide to their places */
+.rlayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.ritem {
+  position: absolute;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ritem canvas {
+  position: absolute;
+  display: block;
+}
+/* the block in your hand: no shadow filter (slow in Safari), slightly see-through */
+.ritem.lifted {
+  transition: none;
+  z-index: 3;
+  opacity: 0.9;
+}
+.ritem.landing {
+  z-index: 3;
+}
+/* where it lands: faded, with a dashed outline (like in the layers panel) */
+.rslot canvas {
+  opacity: 0.35;
+}
+.view.reordering,
+.view.reordering * {
+  cursor: grabbing !important;
+}
+.rgrps {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.rgrp {
+  position: absolute;
+  box-sizing: border-box;
+  border: calc(var(--u) * 2) dashed var(--c-neon-blue);
+  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(var(--c-white-rgb) / 55%);
+  border-radius: calc(var(--u) * 4);
+}
+.rgrp.pg {
+  border: calc(var(--u) * 2) solid rgb(var(--c-neon-blue-rgb) / 50%);
+  box-shadow: none;
+}
+.rgrp.on {
+  border: calc(var(--u) * 3) solid var(--c-neon-green);
+  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(var(--c-purple-dark-rgb) / 40%);
+}
+.rgrp.near {
+  border: calc(var(--u) * 3) dashed var(--c-neon-green);
+  background: rgb(var(--c-neon-green-rgb) / 10%);
+}
+/* the selected block: its outline, and handles on the sides it can be resized by */
+.sel {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  outline: 2px solid var(--c-highlight);
+  box-shadow: 0 0 0 3px rgb(var(--c-white-rgb) / 67%);
+  border-radius: 2px;
+  z-index: 3;
+}
+.sel i {
+  position: absolute;
+  display: none;
+  background: var(--c-white);
+  border: 2px solid var(--c-highlight);
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgb(var(--c-purple-dark-rgb) / 30%);
+}
+.sel .hl,
+.sel .hr {
+  top: 50%;
+  width: 10px;
+  height: 28px;
+  margin-top: -14px;
+}
+.sel .hl {
+  left: -6px;
+}
+.sel .hr {
+  right: -6px;
+}
+.sel .ht,
+.sel .hb {
+  left: 50%;
+  width: 28px;
+  height: 10px;
+  margin-left: -14px;
+}
+.sel .ht {
+  top: -6px;
+}
+.sel .hb {
+  bottom: -6px;
+}
+.sel[data-edges*='l'] .hl,
+.sel[data-edges*='r'] .hr,
+.sel[data-edges*='t'] .ht,
+.sel[data-edges*='b'] .hb {
+  display: block;
+}
+
+/* Start presentation, left of the zoom; while it runs: stop, in red */
+.zbar > .ztog.presbtn {
+  position: relative;
+  width: var(--pill-in);
+  padding: 0;
+  justify-content: center;
+  flex: none;
+}
+.zbar > .ztog.presbtn[aria-pressed='true'] {
+  background: none;
+  color: var(--danger);
+}
+.zbar > .ztog.presbtn[aria-pressed='true']:hover {
+  background: rgb(var(--c-red-rgb) / 12%);
+}
+
+/* the presentation window: the page as big as it fits, on black */
+.present {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.present[hidden] {
+  display: none;
+}
+.present canvas {
+  display: block;
+}
+.present p {
+  color: rgb(255 255 255 / 70%);
+  font: 16px var(--ui-font);
+  margin: 0;
+}
+
+/* the page the presentation shows: a red frame, a little apart from the page, glowing up and down slowly */
+.presframe {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  border: 3px solid var(--danger);
+  border-radius: 14px;
+  z-index: 2;
+  animation: presglow 3s ease-in-out infinite alternate;
+}
+@keyframes presglow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presframe {
+    animation: none;
+  }
+}
+
+/* presentation: a small note at the bottom edge (last page, paused): solid white, as the toolbar pills */
+.presnote {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 8px);
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-purple-dark) !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  text-align: center;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.presnote.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.present.paused canvas {
+  visibility: hidden;
+}
+/* presentation: the close button at the top left, shown for a moment after any touch, move or key */
+.presx {
+  position: fixed;
+  z-index: 2;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-white);
+  color: var(--c-purple-dark);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.presx.on {
+  opacity: 1;
+  pointer-events: auto;
+}

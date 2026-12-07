@@ -1,3 +1,3 @@
 # volt-design-beta
 
-Beta of https://design.volt.link, built from the `design-academy` branch of voltbonn/volt-design-editor. Do not edit by hand: every deploy replaces the files.
+Beta of https://design.volt.link, built from `design-academy` (d740b00) of voltbonn/volt-design-editor by tools/deploy-beta.sh. Do not edit by hand: every deploy replaces all files.

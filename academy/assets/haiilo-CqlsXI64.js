@@ -1,0 +1,1 @@
+import{t as e}from"./academy-bNjVPRj7.js";var t=e(),n={title:`Haiilo`};function r(e){let n={h1:`h1`,...e.components};return(0,t.jsx)(n.h1,{id:`haiilo`,children:`Haiilo`})}function i(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(r,{...e})}):r(e)}export{i as default,n as frontmatter};

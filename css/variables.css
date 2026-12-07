@@ -1,0 +1,33 @@
+/* =====================================================================
+   Volt Design Editor: sizes of the editor itself, and short names for its colours.
+   Every colour is set in js/palette.js (as --c-<name> and --c-<name>-rgb).
+   ===================================================================== */
+:root {
+  --pl: var(--c-purple-light); /* Purple Light: controls, the layers panel */
+  --p: var(--c-purple); /* Purple: text, buttons */
+  --pd: var(--c-purple-dark); /* Purple Dark: rows and columns, selected things */
+  --tint: rgb(var(--c-purple-light-rgb) / 15%); /* hover background */
+  --danger: var(--c-red); /* Red: "Start over" and other destructive buttons */
+  --highlight: var(--c-highlight); /* hover outline in the preview, flashing layer */
+  --panel-width: 440px; /* width of the layers panel */
+  --ui-font: Ubuntu, system-ui, sans-serif;
+  --green: var(--c-green); /* "Saved" */
+  --yellow: var(--c-yellow); /* "unsaved changes" */
+  --pill-h: 50px; /* height of the top bar and zoom bar pills */
+  --pill-pad: 5px; /* space around the buttons in a pill */
+  --pill-in: 40px; /* height of a button in a pill */
+  --pill-shadow: 0 4px 16px rgb(var(--c-purple-dark-rgb) / 15%);
+  /* corners: a corner inside a box with padding is that box's corner minus the padding,
+     so the curves run in parallel */
+  --r-panel: 25px; /* the layers panel, like the pills of the top bar */
+  --pad-panel: 12px;
+  --r-card: calc(var(--r-panel) - var(--pad-panel)); /* blocks, row/column heads in the panel: 13px */
+  --pad-card: 6px;
+  --r-in: calc(var(--r-card) - var(--pad-card)); /* fields inside a block: 7px */
+  --r-pop: 22px; /* menus */
+  --pad-pop: 6px;
+  --r-opt: calc(var(--r-pop) - var(--pad-pop)); /* rows in a menu: 16px */
+  --r-modal: 28px; /* dialogs */
+  --pad-modal: 20px;
+  color-scheme: light;
+}

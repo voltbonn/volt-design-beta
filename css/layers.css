@@ -1,0 +1,655 @@
+/* =====================================================================
+   The layers panel. Corners follow css/variables.css: a block (card) has --r-card,
+   the fields inside it --r-in (card corner minus the card's padding).
+   ===================================================================== */
+/* top: the format of all pages, Export */
+.ptop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.ptop .grow {
+  flex: 1;
+}
+.ptop .dd {
+  font: 700 15px var(--ui-font);
+  height: 40px;
+  /* in the panel's corner, at the panel's padding: the corner of a block (panel corner minus padding) */
+  border-radius: var(--r-card);
+  padding: 0 10px 0 12px;
+}
+.ptop .dd .th {
+  height: 22px;
+  width: auto;
+}
+.ptop .xbtn .ms:first-child {
+  font-size: 20px;
+}
+/* the head of a page: its settings, then a line */
+.pg {
+  margin-bottom: 64px; /* clearly apart from the next page */
+}
+.phead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.pgbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--c-white);
+  color: var(--p);
+  font: 700 15px var(--ui-font);
+  padding: 0 10px 0 12px;
+  cursor: pointer;
+  flex: none;
+}
+.pgbtn .ms {
+  font-size: 20px;
+}
+.pgbtn:hover,
+.pgbtn[aria-expanded='true'] {
+  background: var(--c-viewport);
+}
+.pline {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-white);
+}
+.pflag {
+  color: var(--c-white);
+  font: 700 12.5px var(--ui-font);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+/* an automatic page break: dashed, click to make it a fixed page */
+.pauto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.pauto .pline {
+  background: none;
+  height: 0;
+  border-top: 3px dashed rgb(var(--c-white-rgb) / 80%);
+}
+.pauto button:not(.fold) {
+  border: 0;
+  background: none;
+  color: var(--c-white);
+  font: 700 13px var(--ui-font);
+  padding: 6px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pauto button small {
+  font-weight: 400;
+  opacity: 0.8;
+  margin-left: 4px;
+}
+.pauto button:not(.fold):hover,
+.pauto button:not(.fold)[aria-expanded='true'] {
+  background: rgb(var(--c-white-rgb) / 20%);
+}
+/* at the end of every page: Add page, Add block */
+.pacts {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--c-white);
+  color: var(--p);
+  font: 700 15px var(--ui-font);
+  padding: 0 16px 0 12px;
+  cursor: pointer;
+}
+.pact .ms {
+  font-size: 22px;
+}
+.pact .ms:last-child:not(:first-child) {
+  margin: 0 -4px 0 -2px;
+}
+.pact:hover,
+.pact[aria-expanded='true'] {
+  background: var(--c-viewport);
+}
+.empty.pe {
+  color: var(--c-white);
+  opacity: 0.9;
+  padding: 2px 4px 4px;
+  font-size: 14px;
+}
+.node {
+  margin-bottom: 8px;
+  position: relative;
+}
+.card {
+  background: var(--c-white);
+  color: var(--p);
+  border-radius: var(--r-card);
+  padding: 4px var(--pad-card) var(--pad-card);
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 4px 0 6px;
+}
+.hd b {
+  flex: 1;
+  font: 700 17px Ubuntu;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.handle,
+.ib {
+  border: 0;
+  background: none;
+  color: inherit;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  flex: none;
+}
+.handle {
+  cursor: grab;
+  margin-left: -4px;
+}
+.handle .ms {
+  font-size: 26px;
+}
+.ib {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.ib:hover {
+  opacity: 1;
+  background: var(--tint);
+}
+.ib .ms {
+  font-size: 22px;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.fields .dd {
+  flex: 1 1 130px;
+  font-size: 14px;
+  min-height: 36px;
+  border-radius: var(--r-in);
+  padding: 3px 8px 3px 12px;
+}
+.fields .fbreak {
+  flex-basis: 100%;
+  height: 0;
+}
+.fields .dd > .ms:last-child {
+  font-size: 22px;
+}
+.fields .dd .ico {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.fields .dd .ico svg {
+  max-width: 22px;
+  max-height: 22px;
+}
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--p);
+  background: var(--c-white);
+  border: 2px solid var(--p);
+  border-radius: var(--r-in);
+  padding: 8px 12px;
+  resize: vertical;
+  min-height: 44px;
+  display: block;
+  overflow: hidden;
+}
+.tip {
+  flex: 1 1 100%;
+  font-size: 12.5px;
+  opacity: 0.75;
+  margin-top: -2px;
+}
+.tip code {
+  font: inherit;
+  background: var(--tint);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 10px 2px 2px;
+  flex: 1 1 100%;
+  border-radius: var(--r-in);
+}
+.pick:hover {
+  background: var(--tint);
+}
+.pick .th {
+  width: 40px;
+  height: 40px;
+  background: var(--pl) center/cover;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--c-white);
+  border-radius: 50%;
+}
+.pick .th .ms {
+  font-size: 26px;
+}
+/* row/column blocks */
+.sec > .shd {
+  background: var(--pd);
+  color: var(--c-white);
+  border-radius: var(--r-card) var(--r-card) var(--r-card) 0;
+  padding: 4px 6px;
+  gap: 8px;
+}
+.sec > .shd .handle {
+  margin-left: 0;
+}
+.sec > .shd .ib {
+  color: var(--c-white);
+}
+.sec > .shd .dd {
+  background: rgb(var(--c-white-rgb) / 15%);
+  font-size: 13px;
+  min-height: 30px;
+  padding: 2px 4px 2px 10px;
+  border-radius: calc(var(--r-card) - 4px);
+  flex: none;
+}
+.sec > .shd .dd > .ms:last-child {
+  font-size: 20px;
+}
+.sec > .shd .grow {
+  flex: 1;
+}
+.sec > .kids {
+  position: relative;
+  padding: 8px 0 0 18px;
+  min-height: 44px;
+}
+.sec > .kids::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--pd);
+  border-radius: 0 0 5px 5px;
+}
+.sec > .kids::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--pd) 8px);
+}
+.sec > .kids > .node:last-child {
+  margin-bottom: 0;
+}
+/* where a block of a grid group sits (column, row, columns × rows) */
+.gpos {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(var(--c-white-rgb) / 15%);
+  margin-left: 6px;
+}
+.shd .gpos {
+  margin-left: 0; /* (the head's gap spaces it like the other badges) */
+}
+.card .gpos {
+  background: color-mix(in srgb, var(--p) 10%, transparent);
+  color: var(--p);
+  margin: 0 4px 0 0;
+}
+.empty {
+  font-size: 13px;
+  color: var(--pd);
+  padding: 10px 4px;
+}
+/* the name in the head of a group or block opens its menu: no background of its own, as compact as the head */
+.hmenu,
+.bmenu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  cursor: pointer;
+  min-width: 0;
+  background: none;
+  color: inherit;
+  font: 700 15px Ubuntu;
+  padding: 4px 2px 4px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.hmenu b,
+.bmenu b {
+  font: inherit;
+  white-space: nowrap;
+}
+.gbadge {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(var(--c-white-rgb) / 15%);
+}
+.bmenu:hover,
+.bmenu[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--p) 10%, transparent);
+}
+.hmenu:hover,
+.hmenu[aria-expanded='true'] {
+  background: rgb(var(--c-white-rgb) / 15%);
+}
+.hmenu .ms,
+.bmenu .ms {
+  font-size: 20px;
+}
+/* show or hide the content of a group or page */
+.hd .fold,
+.phead .fold {
+  width: 30px;
+  height: 30px;
+}
+.phead .fold {
+  color: var(--c-white);
+  margin-left: -4px;
+}
+.phead .fold:hover {
+  background: rgb(var(--c-white-rgb) / 20%);
+}
+.sec > .shd .fold:hover {
+  background: rgb(var(--c-white-rgb) / 15%);
+}
+.sec.bchart > .shd .fold:hover {
+  background: color-mix(in srgb, var(--p) 10%, transparent);
+}
+.node.shut > .kids,
+.node.shut > .cacts,
+.blist > .pfold,
+.pg.endshut > .pacts {
+  display: none;
+}
+.pg.endshut {
+  margin-bottom: 24px;
+}
+.pauto .fold {
+  color: var(--c-white);
+}
+.pauto .fold:hover {
+  background: rgb(var(--c-white-rgb) / 20%);
+}
+.node.sec.shut > .shd {
+  border-radius: var(--r-card);
+}
+.hd > .grow {
+  flex: 1;
+}
+
+/* dragging in the layers list (SortableJS): the place where the block will go, and the block in your hand */
+.sort-ghost {
+  opacity: 0.35;
+}
+.sort-ghost > .card,
+.sort-ghost > .shd {
+  outline: 2px dashed var(--c-white);
+  outline-offset: 2px;
+}
+.sort-drag {
+  opacity: 0.95 !important;
+  box-shadow: 0 12px 32px rgb(var(--c-purple-dark-rgb) / 35%);
+  border-radius: var(--r-card);
+  transform: rotate(1deg);
+}
+body.sorting,
+body.sorting * {
+  cursor: grabbing !important;
+}
+.blist {
+  min-height: 12px;
+}
+
+/* the corner radius of an image: the button says what it is, the picture shows it */
+.fields .dd .pre {
+  font-size: inherit;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.pick .th.event {
+  border-radius: 12px;
+}
+.pick .th.normal {
+  border-radius: 0;
+  width: 32px;
+}
+.fields .dd.wide {
+  flex-basis: 100%;
+}
+
+/* a bar chart: a block (white) that holds groups, its bars; a line runs down beside them like at a group */
+.sec.bchart > .shd {
+  background: var(--c-white);
+  color: var(--p);
+}
+.sec.bchart > .shd .bmenu {
+  gap: 6px;
+}
+.sec.bchart > .kids::before {
+  background: var(--c-white);
+}
+.sec.bchart > .kids::after {
+  background: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--c-white) 8px);
+}
+/* at the end of a bar chart: Add bar, Add free layer, Add grid layer */
+.cacts {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 4px 18px;
+}
+.cacts .pact svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+/* a bar: below its name, its height in percent and its colour, each on a line of its own */
+.sec.cbar > .shd {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.bset {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 4px 4px 40px;
+}
+.bval {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.bval .pin {
+  display: flex;
+  align-items: center;
+  background: var(--c-white);
+  color: var(--p);
+  border-radius: calc(var(--r-card) - 4px);
+  padding: 0 10px 0 0;
+  font: 700 15px Ubuntu;
+}
+.bval input {
+  width: 64px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: calc(var(--r-card) - 4px);
+  padding: 6px 4px 6px 10px;
+  text-align: right;
+  -moz-appearance: textfield;
+}
+.bval input::-webkit-outer-spin-button,
+.bval input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.bval .pin:focus-within {
+  outline: 2px solid var(--c-white);
+  outline-offset: 2px;
+}
+.bval input:focus-visible {
+  outline: none;
+}
+.sec > .shd .dd.bcol {
+  padding: 2px 4px 2px 8px;
+}
+.sec.bchart > .shd .ib {
+  color: var(--p);
+}
+/* the page the presentation shows right now */
+.presdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 0 2px var(--c-white);
+  flex: none;
+}
+/* the type of a page (Column, Row, Grid, Free), on the right of its head */
+.phead .tbadge {
+  color: var(--p);
+  background: var(--c-white);
+}
+/* the rest of a group on a later page: only the line on its left, and a small link up to the group's head */
+.sec.cont > .chd {
+  display: flex;
+  align-items: flex-end;
+  min-height: 22px;
+  border-left: 10px solid var(--pd);
+  border-radius: 5px 0 0 0;
+}
+.sec.cont > .kids {
+  padding-top: 4px;
+}
+.sec.cont > .kids::after {
+  display: none;
+}
+.clink {
+  border: 0;
+  background: none;
+  color: var(--pd);
+  font: 700 12px var(--ui-font);
+  padding: 2px 8px;
+  margin-left: 2px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.clink:hover {
+  background: color-mix(in srgb, var(--pd) 12%, transparent);
+}
+.sec.cont.shut > .chd {
+  border-radius: 5px;
+  min-height: 26px;
+  align-items: center;
+}
+/* where turning overflow on would help: a short note with one button (under a page head, a group head or in a
+   text's card) */
+.ohint {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 0;
+  padding: 8px 8px 8px 12px;
+  border-radius: calc(var(--r-card) - 4px);
+  background: var(--c-white);
+  color: var(--p);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.ohint span {
+  flex: 1 1 200px;
+}
+.ohbtn {
+  border: 0;
+  border-radius: 999px;
+  background: var(--p);
+  color: var(--c-white);
+  font: 700 13.5px var(--ui-font);
+  padding: 6px 14px;
+  cursor: pointer;
+  margin-left: auto;
+}
+.ohbtn:hover {
+  background: var(--pd);
+}
+.card .ohint {
+  background: var(--tint);
+  margin-top: 8px;
+}
+.pg > .ohint {
+  margin: -4px 0 10px;
+}
+.shd > .ohint {
+  margin-right: -36px;
+}
+.card .obadge {
+  background: color-mix(in srgb, var(--p) 10%, transparent);
+  color: var(--p);
+}
