@@ -1,0 +1,10 @@
+import{t as e}from"./academy-BGro0HzH.js";var t=e(),n=`/academy/assets/bm-x-sizes-uPM3Wzpe.webp`,r={title:`X and Bluesky`,source:`Brand Manual 2026, pages 46–47`};function i(e){let r={h1:`h1`,h2:`h2`,img:`img`,li:`li`,p:`p`,ul:`ul`,...e.components},{Figure:i}=r;return i||o(`Figure`,!0),(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(r.h1,{id:`x-and-bluesky`,children:`X and Bluesky`}),`
+`,(0,t.jsx)(r.p,{children:`On X and Bluesky, timeliness is crucial. What you post must be current or responding to real-time events. Keep messages short and concise, and only include images or videos if they add value. Avoid posting outdated content.`}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:`Image format: 1080x1350px (4:5)`}),`
+`,(0,t.jsx)(r.li,{children:`Video format: 1080x1080px (1:1) or 1080x1920px (9:16)`}),`
+`,(0,t.jsx)(r.li,{children:`Captions: Maximum of 280 characters. If more text is needed, use a thread, but only when necessary. Clearly indicate the sequence in each tweet (e.g., “1/3” for the first tweet, “2/3” for the second, etc.). Use a maximum of three hashtags.`}),`
+`]}),`
+`,(0,t.jsx)(r.h2,{id:`x--bluesky-sizes`,children:`X + Bluesky sizes`}),`
+`,(0,t.jsx)(r.p,{children:`The X and Bluesky cover can be in the safe area of 1500x500 px or 1024x280 px, taking into account the space covered by the profile photo.`}),`
+`,(0,t.jsx)(i,{bg:`#fff`,caption:`Cover: 1500px x 500px or 1024px x 280px, maximum weight 5MB. Profile photo: 400px x 400px, maximum weight 2MB.`,children:(0,t.jsx)(r.p,{children:(0,t.jsx)(r.img,{alt:`Size diagram of an X or Bluesky cover with the profile photo at the bottom left`,src:n})})})]})}function a(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}function o(e,t){throw Error(`Expected `+(t?`component`:`object`)+" `"+e+"` to be defined: you likely forgot to import, pass, or provide it.")}export{a as default,r as frontmatter};

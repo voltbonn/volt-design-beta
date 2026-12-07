@@ -1,0 +1,7 @@
+import{t as e}from"./academy-BGro0HzH.js";var t=e(),n=`/academy/assets/bm-haiilo-CPO7PQ2T.webp`,r={title:`Haiilo`,source:`Brand Manual 2026, page 53`};function i(e){let r={h1:`h1`,img:`img`,li:`li`,p:`p`,ul:`ul`,...e.components},{Download:i,Figure:a}=r;return i||o(`Download`,!0),a||o(`Figure`,!0),(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(r.h1,{id:`haiilo`,children:`Haiilo`}),`
+`,(0,t.jsx)(r.p,{children:`Haiilo is Volt’s new member platform. Here, Volters can communicate, share projects and ideas. With the core goal of maintaining consistency both externally and internally, Haiilo covers must be brand compliant.`}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:`Haiilo Cover Format: 1200x200px (6:1)`}),`
+`]}),`
+`,(0,t.jsx)(a,{bg:`var(--p)`,caption:`Cover: 1200 × 200 px. Profile picture: 160 × 160 px.`,children:(0,t.jsx)(r.p,{children:(0,t.jsx)(r.img,{alt:`Size diagram of a Haiilo cover with the tagline, and a round profile picture`,src:n})})}),`
+`,(0,t.jsx)(i,{href:`https://drive.google.com/drive/folders/1wYFqvl9bgw74HbeFzBsAal4qPnUKpL3-?usp=drive_link`,children:`Download the Haiilo templates`})]})}function a(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}function o(e,t){throw Error(`Expected `+(t?`component`:`object`)+" `"+e+"` to be defined: you likely forgot to import, pass, or provide it.")}export{a as default,r as frontmatter};
